@@ -1,36 +1,83 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ✈️ Celebrity Carbon Tracker
 
-## Getting Started
+Real-time private jet flight tracking and carbon emissions monitoring for public figures.
 
-First, run the development server:
+[![Next.js](https://img.shields.io/badge/Next.js-16.1-black?style=flat-square&logo=next.js)](https://nextjs.org/)
+[![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-blue?style=flat-square&logo=typescript)](https://www.typescriptlang.org/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind-4-38B2AC?style=flat-square&logo=tailwind-css)](https://tailwindcss.com/)
+[![Zustand](https://img.shields.io/badge/Zustand-5-purple?style=flat-square)](https://github.com/pmndrs/zustand)
+[![Leaflet](https://img.shields.io/badge/Leaflet-1.9-green?style=flat-square)](https://leafletjs.com/)
+
+## Features
+
+- **Live Flight Map** - Real-time aircraft positions on interactive map (OpenSky Network)
+- **Carbon Leaderboard** - Ranked emissions by celebrity with impact comparisons
+- **Flight Alerts** - Real-time notifications when tracked aircraft are active
+- **Carbon Statistics** - Environmental impact data and comparisons to average individuals
+
+## Tech Stack
+
+| Layer | Technology | Purpose |
+|-------|------------|---------|
+| **Framework** | Next.js 16 (App Router) | Full-stack React framework |
+| **UI** | React 19 + TypeScript | Type-safe component architecture |
+| **Styling** | Tailwind CSS 4 | Utility-first CSS |
+| **State** | Zustand 5 | Lightweight global state management |
+| **Maps** | React Leaflet + OpenStreetMap | Interactive mapping |
+| **Data** | OpenSky Network API | Real-time flight tracking |
+
+## Quick Start
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install    # Install dependencies
+npm run dev    # Start dev server on localhost:3000
+npm run build  # Production build
+npm run lint   # Run ESLint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## API Endpoints
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Endpoint | Method | Description |
+|----------|--------|-------------|
+| `/api/flights` | GET | Proxy to OpenSky Network API, returns live flight data |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Query parameters: `callsign`, `origin`, `destination` (optional filters)
 
-## Learn More
+## Project Structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+src/
+├── app/
+│   ├── api/flights/route.ts  # OpenSky proxy API
+│   ├── page.tsx              # Main dashboard
+│   └── layout.tsx            # Root layout
+├── components/
+│   ├── FlightMap.tsx         # Leaflet map with live positions
+│   ├── Leaderboard.tsx       # Carbon emissions rankings
+│   ├── CarbonStats.tsx       # Environmental impact stats
+│   └── AlertsPanel.tsx       # Flight notifications
+├── data/
+│   └── celebrities.ts        # Celebrity & aircraft registry
+├── store/
+│   └── index.ts              # Zustand state management
+├── types/
+│   └── index.ts              # TypeScript type definitions
+└── utils/
+    └── time.ts               # Time formatting utilities
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Data Sources
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **Flight Data**: [OpenSky Network](https://opensky-network.org/) - Free ADS-B flight tracking data
+- **Aircraft Registry**: Publicly available tail numbers from FAA/ICAO databases
 
-## Deploy on Vercel
+## Methodology
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- **Emissions**: Estimated at **2.5 kg CO₂ per kilometer** for private jets
+- **Comparison**: Average person produces ~4,000 kg CO₂/year globally
+- **Tracking**: Real-time ADS-B signals from aircraft transponders
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+Flight data provided by OpenSky Network. For educational and informational purposes only.
